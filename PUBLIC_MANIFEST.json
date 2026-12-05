@@ -9258,8 +9258,8 @@
     },
     {
       "path": "src/sbs_ea/artifacts.py",
-      "sha256": "62741f3f4576939d43151bd47116bd4c7bdd0275f3074ee02fbf1b1c6320ed0a",
-      "bytes": 1924
+      "sha256": "cb5a872793d6e622bbb3dbf4a873d7e73891304549f598075a50108fbbdc68f9",
+      "bytes": 2257
     },
     {
       "path": "src/sbs_ea/atomic_selection.py",
@@ -9673,8 +9673,8 @@
     },
     {
       "path": "tests/test_public_commands.py",
-      "sha256": "1bf18b6e39805283f7ddd0d8de0e205fb3832b7294588c4eb7ef6390a9dffa1a",
-      "bytes": 7034
+      "sha256": "33d68be846576b8b650429c2d56f95d53b4bd719b60cdc5723e0713cc9b18863",
+      "bytes": 7683
     },
     {
       "path": "tests/test_public_pfsp.py",

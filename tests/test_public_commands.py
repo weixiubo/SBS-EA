@@ -93,6 +93,20 @@ def test_tampered_complete_result_and_partial_run_are_rejected(tmp_path):
         run(config, resume=True)
 
 
+@pytest.mark.parametrize("marker", ["[]", "null", '{"result_sha256": 123}', "not-json"])
+def test_resume_reports_malformed_completion_marker(tmp_path, monkeypatch, capsys, marker):
+    path = configuration(tmp_path)
+    config = read_config(path)
+    run(config)
+    (config.output / "complete.json").write_text(marker, encoding="utf-8")
+    monkeypatch.setattr("sbs_ea.execution.execute", lambda *_: pytest.fail("resume reexecuted search"))
+
+    assert main(["run", "--config", str(path), "--resume"]) == 2
+    report = json.loads(capsys.readouterr().err)
+    assert report["status"] == "failed"
+    assert "completion marker" in report["error"]
+
+
 def test_failed_search_has_a_failure_record_and_no_completion(tmp_path, monkeypatch):
     config = read_config(configuration(tmp_path))
 
