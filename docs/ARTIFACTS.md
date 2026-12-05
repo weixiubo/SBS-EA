@@ -20,6 +20,12 @@ source "../SBS-EA-materials/activate.sh"
 uv sync --locked
 ```
 
+The archive download is about 0.34 GiB. Restoration keeps the downloaded
+parts, unpacked objects, and materialized files. Allow at least 4.5 GiB free
+for their contents, plus space for filesystem overhead and reconstructed
+history. The restoration root determines the volume used for both caches
+and output.
+
 Downloads require no GitHub account. The verifier checks file paths, sizes,
 SHA-256 identities, permissions, links and declared source-history references.
 Repeated restoration reuses verified files. Modified files, damaged parts or
@@ -28,7 +34,7 @@ downloaded and verified parts.
 
 ## Publication scope
 
-The archive contains 29,342 file entries. Published research records retain
+The archive contains 28,701 regular files. Published research records retain
 task inputs, parsed actions or outcomes, numerical measurements, failures and
 model-call accounting. Recorded prompt bodies, model replies, reasoning text,
 internal manuscript reviews and machine-control records are excluded.
